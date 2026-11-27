@@ -31,7 +31,7 @@ public class PlayerHealth : MonoBehaviour
 
     private Collider2D[] playerColliders;
     private Collider2D[] enemyColliders;
-    private bool isInvincible;
+    public bool isInvincible;
 
     // Start is called before the first frame update
     void Start()
@@ -45,10 +45,9 @@ public class PlayerHealth : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("enemy") || collision.gameObject.CompareTag("spike"))
+        if ((collision.gameObject.CompareTag("enemy") && !isInvincible)|| collision.gameObject.CompareTag("spike"))
         {
             TakeDamage(1);
         }
@@ -128,36 +127,6 @@ public class PlayerHealth : MonoBehaviour
     public void DeathTextAppear()
     {
         OnPlayerRespawn?.Invoke();
-    }
-
-    public void SetInvincible(int state)
-    {
-        isInvincible = state == 1;
-
-        if (playerColliders == null)
-            playerColliders = GetComponentsInChildren<Collider2D>();
-
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("enemy");
-
-        foreach (GameObject enemy in enemies)
-        {
-            Collider2D[] enemyColliders = enemy.GetComponentsInChildren<Collider2D>();
-
-            foreach (Collider2D playerCol in playerColliders)
-            {
-                foreach (Collider2D enemyCol in enemyColliders)
-                {
-                    if (playerCol != null && enemyCol != null)
-                    {
-                        Physics2D.IgnoreCollision(
-                            playerCol,
-                            enemyCol,
-                            isInvincible
-                        );
-                    }
-                }
-            }
-        }
     }
 
 }
