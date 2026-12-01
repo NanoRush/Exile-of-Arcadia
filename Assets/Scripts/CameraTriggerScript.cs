@@ -17,6 +17,7 @@ public class CameraTriggerScript : MonoBehaviour
     private float originalZoom;
     private float targetZoom;
     private float zoomVelocity;
+    private PlayerHealth PlayerHealth;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,6 +26,8 @@ public class CameraTriggerScript : MonoBehaviour
         originialOffset = framingTransposer.m_TrackedObjectOffset;
         originalZoom = virtualCamera.m_Lens.OrthographicSize;
         targetZoom = originalZoom;
+        PlayerHealth = GameObject.Find("Stark").GetComponent<PlayerHealth>();
+        PlayerHealth.OnPlayerDied += ResetZoom;
     }
 
     private void Update()
@@ -52,6 +55,20 @@ public class CameraTriggerScript : MonoBehaviour
         {
             framingTransposer.m_TrackedObjectOffset = originialOffset;
             targetZoom = originalZoom;
+        }
+    }
+
+    public void ResetZoom()
+    {
+        framingTransposer.m_TrackedObjectOffset = originialOffset;
+        targetZoom = originalZoom;
+    }
+
+    private void OnDestroy()
+    {
+        if (PlayerHealth != null)
+        {
+            PlayerHealth.OnPlayerDied -= ResetZoom;
         }
     }
 
