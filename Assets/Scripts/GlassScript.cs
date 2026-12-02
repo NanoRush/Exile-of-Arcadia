@@ -17,17 +17,11 @@ public class GlassScript : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player") && !isShattered)
         {
-            building.SetActive(false);
+            building.SetActive(!building.activeSelf);
             gameObject.GetComponent<SpriteRenderer>().enabled = false;
             audioSource.PlayOneShot(clip);
             glassParticles.Play();
