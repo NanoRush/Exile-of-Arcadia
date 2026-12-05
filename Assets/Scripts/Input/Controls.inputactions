@@ -46,7 +46,7 @@
                     "name": "Pause",
                     "type": "Button",
                     "id": "c8d7d5ed-13df-4a4f-ab20-52f45c54ddfc",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false

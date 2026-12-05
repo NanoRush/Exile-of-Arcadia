@@ -6,6 +6,7 @@ public class AirSlashScript : MonoBehaviour
 
     [SerializeField] private float bounceForce = 12f;
     private PlayerMovement playerMovement;
+    public ControllerVibration vibrationScript;
 
     private EnemyHealth EnemyHealth;
 
@@ -20,6 +21,7 @@ public class AirSlashScript : MonoBehaviour
         if (collision.CompareTag("enemy"))
         {
             EnemyHealth = collision.gameObject.GetComponent<EnemyHealth>();
+            vibrationScript.Vibrate(0.2f, 0.1f, 0.2f);
             if (EnemyHealth.enemyType == "Warper" && EnemyHealth.health == 1)
             {
                 HitStop.Instance.Freeze(0.15f);
